@@ -42,4 +42,8 @@ return [
         'mail_notification_to' => env('MAIL_NOTIFICATION_TO', 'szkolenia@multiserwis.tech'),
     ],
 
+    'ops' => [
+        'health_token' => (string) env('OPS_HEALTH_TOKEN', ''),
+    ],
+
 ];

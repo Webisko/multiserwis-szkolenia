@@ -4,10 +4,14 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\LmsController;
+use App\Http\Controllers\Api\OpsHealthController;
 use App\Http\Controllers\Api\OrderController;
 use Illuminate\Support\Facades\Route;
 
 // Health & Public Catalog
+Route::get('/_webisko-health', [OpsHealthController::class, 'show'])
+    ->middleware(['throttle:30,1', 'ops.auth:health'])
+    ->name('api.ops.health');
 Route::get('/health', [CatalogController::class, 'health']);
 Route::get('/settings', [CatalogController::class, 'settings']);
 Route::get('/courses', [CatalogController::class, 'courses']);
