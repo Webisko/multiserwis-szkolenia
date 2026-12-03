@@ -10,8 +10,8 @@ Projekt został zunifikowany do pełnego standardu **Astro + React Islands + Lar
 
 | Warstwa | Technologia | Wersja | Rola w systemie |
 | :--- | :--- | :--- | :--- |
-| **Backend & API** | Laravel Framework | `v13.39.0` | REST API (`/api/*`), logika biznesowa LMS, zamówienia, harmonogram zadań, powiadomienia SMTP |
-| **Panel CMS / Backoffice** | FilamentPHP + Livewire | `v5.11.0` / `v4.4.8` | Natywny polski panel administracyjny i menedżerski (`/admin/kokpit`) z motywem *MultiSerwis Industrial* |
+| **Backend & API** | Laravel Framework | `v13.45.0` | REST API (`/api/*`), logika biznesowa LMS, zamówienia, harmonogram zadań, powiadomienia SMTP |
+| **Panel CMS / Backoffice** | FilamentPHP + Livewire | `v5.12.4` / `v4.4.11` | Natywny polski panel administracyjny i menedżerski (`/admin/kokpit`) z motywem *MultiSerwis Industrial* |
 | **Autoryzacja API / SSO** | Laravel Sanctum | `v4.3.3` | Tokeny Bearer API dla strefy kursanta i opiekuna firmy B2B oraz przekierowanie SSO (`/admin/sso`) |
 | **Baza danych** | MySQL / MariaDB | `11.4.13-MariaDB` | Pełna relacyjna baza danych (`InnoDB`, `utf8mb4_unicode_ci`) dla kursów, postępów LMS, zamówień i kont |
 | **Środowisko PHP** | PHP | `8.4.27` (SEOHost) | Silnik wykonawczy z rozszerzeniami `pdo_mysql`, `gd` (konwersja WebP), `mbstring`, `openssl` |
@@ -323,3 +323,9 @@ Zadanie automatycznie wykonuje komendę `orders:release-expired` (`->everyFiveMi
   - Ukryto przycisk *Strefa kursanta* w nawigacji desktopowej i mobilnej (`SiteHeader.astro`) do czasu uruchomienia pierwszego pełnego kursu online – serwis skupia się obecnie w 100% na zapisach na kursy stacjonarne.
   - Zaktualizowano komunikację na podstronie `/harmonogram` (publikacja cotygodniowego planu zjazdów w każdy piątek na profilu Facebook `@szkoleniaKutno` i infolinii).
   - Zaktualizowano formułę badań lekarskich w formularzu `/rejestracja` oraz na kartach szkoleń (bezpłatne skierowanie wystawiane w dniu zapisu z opłatą pobieraną w przychodni medycyny pracy, bez podawania sztywnej kwoty 60 zł).
+
+---
+
+## 12. Aktualizacja bezpieczeństwa (3 grudnia 2026 r.)
+- Zaktualizowano zależności backendu do **Laravel `v13.45.0`**, **Filament `v5.12.4`** oraz **Livewire `v4.4.11`** (`composer audit`: `0` podatności CVE), wdrożono aktualizację na serwer `h108.seohost.pl` i zweryfikowano status `ok` przez telemetrię `/api/_webisko-health`.
+- **Testy backendu (`php artisan test`):** **16/16 passed (112 assertions)**.
